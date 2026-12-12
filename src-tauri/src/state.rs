@@ -24,8 +24,9 @@ impl Session {
         Self { vault, db, last_active: Instant::now() }
     }
 
-    /// Encrypt and write the current database to disk.
+    /// Update today's history point, then encrypt and write the database to disk.
     pub fn persist(&mut self) -> Result<()> {
+        lexyfolio_core::portfolio::record_snapshot(&self.db, &crate::commands::today())?;
         let bytes = self.db.to_bytes()?;
         self.vault.save(&bytes)
     }

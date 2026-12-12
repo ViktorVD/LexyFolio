@@ -648,9 +648,60 @@ pub fn overview(db: &Database) -> Result<Overview> {
     Ok(ov)
 }
 
+// ---------------------------------------------------------------------------
+// History
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Snapshot {
+    pub date: String,
+    pub total_value: f64,
+    pub invested: f64,
+    pub cash: f64,
+}
+
+/// Store (or update) today's totals. Called whenever data changes or the vault is opened.
+pub fn record_snapshot(db: &Database, date: &str) -> Result<()> {
+    check_date(date)?;
+    let ov = overview(db)?;
+    if ov.accounts.is_empty() {
+        return Ok(());
+    }
+    db.conn().execute(
+        "INSERT INTO snapshots(date, total_value, invested, cash) VALUES (?1, ?2, ?3, ?4)
+         ON CONFLICT(date) DO UPDATE SET total_value = excluded.total_value, invested = excluded.invested, cash = excluded.cash",
+        params![date, ov.total_value, ov.invested, ov.cash],
+    )?;
+    Ok(())
+}
+
+/// All snapshots, oldest first.
+pub fn snapshots(db: &Database) -> Result<Vec<Snapshot>> {
+    let mut st = db.conn().prepare("SELECT date, total_value, invested, cash FROM snapshots ORDER BY date")?;
+    let rows = st.query_map([], |r| Ok(Snapshot { date: r.get(0)?, total_value: r.get(1)?, invested: r.get(2)?, cash: r.get(3)? }))?;
+    Ok(rows.collect::<std::result::Result<_, _>>()?)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn snapshots_are_one_per_day() {
+        let db = Database::new_empty().unwrap();
+        record_snapshot(&db, "2026-01-01").unwrap();
+        assert!(snapshots(&db).unwrap().is_empty(), "no snapshot without accounts");
+        let a = acc(&db, "cash", true);
+        tx(&db, a, None, "deposit", 0.0, 0.0, 0.0, 100.0, "2026-01-01").unwrap();
+        record_snapshot(&db, "2026-01-01").unwrap();
+        tx(&db, a, None, "deposit", 0.0, 0.0, 0.0, 50.0, "2026-01-01").unwrap();
+        record_snapshot(&db, "2026-01-01").unwrap();
+        record_snapshot(&db, "2026-01-02").unwrap();
+        let s = snapshots(&db).unwrap();
+        assert_eq!(s.len(), 2);
+        assert_eq!(s[0].total_value, 150.0);
+    }
 
     fn acc(db: &Database, kind: &str, track_cash: bool) -> i64 {
         create_account(

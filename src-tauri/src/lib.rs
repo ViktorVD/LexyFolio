@@ -28,6 +28,7 @@ pub fn run() {
             commands::get_profile,
             commands::set_profile_name,
             commands::get_overview,
+            commands::get_history,
             commands::list_categories,
             commands::add_category,
             commands::create_account,

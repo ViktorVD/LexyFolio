@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Transactions: buy, sell, dividend, deposit, withdrawal, interest, fees
 - Positions with average cost, unrealised and realised profit/loss
 - Overview with net worth, allocation donut and per-account results
+- Net worth history chart (one point per day, schema v2)
 - Crypto prices via CoinGecko; manual prices for stocks and collectables
 - Daily encrypted backups (30 days), manual backup export, PIN change
 - Auto-lock after 10 minutes of inactivity

@@ -8,7 +8,7 @@ use zeroize::Zeroizing;
 
 use crate::error::Result;
 
-pub const SCHEMA_VERSION: i64 = 1;
+pub const SCHEMA_VERSION: i64 = 2;
 
 const MIGRATION_1: &str = r#"
 CREATE TABLE meta (
@@ -67,6 +67,16 @@ CREATE TABLE prices (
 );
 "#;
 
+/// v2: one row per day with the total value, for the history chart.
+const MIGRATION_2: &str = r#"
+CREATE TABLE snapshots (
+    date        TEXT PRIMARY KEY,
+    total_value REAL NOT NULL,
+    invested    REAL NOT NULL,
+    cash        REAL NOT NULL
+);
+"#;
+
 pub struct Database {
     conn: Connection,
 }
@@ -107,6 +117,12 @@ impl Database {
             let tx = self.conn.transaction()?;
             tx.execute_batch(MIGRATION_1)?;
             tx.execute_batch("PRAGMA user_version = 1;")?;
+            tx.commit()?;
+        }
+        if version < 2 {
+            let tx = self.conn.transaction()?;
+            tx.execute_batch(MIGRATION_2)?;
+            tx.execute_batch("PRAGMA user_version = 2;")?;
             tx.commit()?;
         }
         Ok(())
