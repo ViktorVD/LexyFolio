@@ -1,3 +1,4 @@
+import logoUrl from "../assets/logo.png";
 import { useEffect, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
 
 export function cx(...c: (string | false | null | undefined)[]) {
@@ -117,14 +118,7 @@ export function Empty({ title, text, action }: { title: string; text: string; ac
 }
 
 export function Logo({ size = 40 }: { size?: number }) {
-  // Placeholder mark until the final icon artwork is added.
-  return (
-    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-      <rect width="40" height="40" rx="11" fill="#7C5CFF" />
-      <path d="M13 10v20h14" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="28" cy="13" r="4" fill="#F5B942" />
-    </svg>
-  );
+  return <img src={logoUrl} width={size} height={size} alt="" aria-hidden="true" draggable={false} className="rounded-[22%]" />;
 }
 
 export const tone = (v: number): "gain" | "loss" | undefined => (v > 0.004 ? "gain" : v < -0.004 ? "loss" : undefined);
