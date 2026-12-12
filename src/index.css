@@ -1,0 +1,58 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/* LexyFolio design tokens */
+@theme {
+  --color-bg: #0b0f17;
+  --color-surface: #141a24;
+  --color-surface-2: #1c2431;
+  --color-line: #2a3445;
+  --color-primary: #7c5cff;
+  --color-primary-strong: #6a48f5;
+  --color-gold: #f5b942;
+  --color-gain: #22c55e;
+  --color-loss: #ef4444;
+  --color-muted: #9aa4b5;
+
+  --font-sans: "Inter Variable", system-ui, "Segoe UI", sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: #f3f5f9;
+  font-family: var(--font-sans);
+  font-size: 17px; /* comfortably readable */
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+input,
+textarea,
+select {
+  user-select: text;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 10px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}

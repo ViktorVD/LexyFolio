@@ -1,0 +1,40 @@
+[package]
+name = "lexyfolio"
+version = "0.1.0"
+description = "LexyFolio: private, local-first portfolio tracker"
+authors = ["ViktorVD"]
+license = "MIT"
+repository = "https://github.com/ViktorVD/LexyFolio"
+edition = "2021"
+publish = false
+
+[lib]
+# The `_lib` suffix avoids a name clash between the lib and bin targets on Windows.
+name = "lexyfolio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+lexyfolio-core = { path = "core" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+time = { version = "0.3", features = ["local-offset", "formatting", "macros"] }
+zeroize = "1"
+reqwest = { version = "0.13", default-features = false, features = ["native-tls"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }
+
+[workspace]
+members = [".", "core"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
