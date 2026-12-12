@@ -55,6 +55,15 @@ After 5 wrong attempts the app waits 30 s, doubling up to 1 hour between attempt
 * Auto-lock after 10 minutes of inactivity (enforced in the UI **and** in the Rust core).
 * Deleting an account requires the PIN.
 
+### Updates
+
+* Releases are signed in CI with a private key stored only in GitHub Secrets (and an offline backup).
+* The app embeds the public key and installs **only** updates with a valid signature.
+* `requireSignedVersion` is on: the signed version must match the announced one, so an attacker
+  cannot replay an older, vulnerable release as a "new" update.
+* Users can turn off automatic update checks in *Settings*.
+* Key rotation and recovery are described in [docs/UPDATES.md](docs/UPDATES.md).
+
 ### Repository hygiene
 
 * `.gitignore` blocks vault files, backups, keys, `.env` files and bank/broker exports (PDF, CSV, XLS).

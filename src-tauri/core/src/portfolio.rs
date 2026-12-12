@@ -240,6 +240,23 @@ pub fn set_profile_name(db: &Database, name: &str) -> Result<()> {
     Ok(())
 }
 
+/// A simple on/off preference stored in the encrypted database.
+pub fn get_flag(db: &Database, key: &str, default: bool) -> Result<bool> {
+    let v: Option<String> = db.conn().query_row("SELECT value FROM meta WHERE key = ?1", [key], |r| r.get(0)).optional()?;
+    Ok(v.map(|v| v == "1").unwrap_or(default))
+}
+
+pub fn set_flag(db: &Database, key: &str, value: bool) -> Result<()> {
+    if !key.chars().all(|c| c.is_ascii_lowercase() || c == '_') {
+        return invalid("ongeldige instelling");
+    }
+    db.conn().execute(
+        "INSERT INTO meta(key, value) VALUES (?1, ?2) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+        params![key, if value { "1" } else { "0" }],
+    )?;
+    Ok(())
+}
+
 pub fn list_categories(db: &Database) -> Result<Vec<Category>> {
     let mut st = db.conn().prepare("SELECT id, name FROM categories ORDER BY name")?;
     let rows = st.query_map([], |r| Ok(Category { id: r.get(0)?, name: r.get(1)? }))?;
@@ -686,6 +703,15 @@ pub fn snapshots(db: &Database) -> Result<Vec<Snapshot>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn flags_default_and_persist() {
+        let db = Database::new_empty().unwrap();
+        assert!(get_flag(&db, "auto_update_check", true).unwrap());
+        set_flag(&db, "auto_update_check", false).unwrap();
+        assert!(!get_flag(&db, "auto_update_check", true).unwrap());
+        assert!(set_flag(&db, "Bad Key", true).is_err());
+    }
 
     #[test]
     fn snapshots_are_one_per_day() {

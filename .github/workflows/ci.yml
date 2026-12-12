@@ -79,13 +79,20 @@ jobs:
         with:
           workspaces: src-tauri
       - run: npm ci
+      # Tags (v*) build a signed release with updater files (latest.json).
+      # Other builds skip the updater files, so they work without the signing key
+      # (for example Dependabot pull requests, which cannot read secrets).
       - name: Build
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY || '' }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
         with:
+          args: ${{ !startsWith(github.ref, 'refs/tags/v') && '--config src-tauri/tauri.no-updater.conf.json' || '' }}
           tagName: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
           releaseName: ${{ startsWith(github.ref, 'refs/tags/v') && format('LexyFolio {0}', github.ref_name) || '' }}
+          releaseBody: "Download `LexyFolio_*_x64-setup.exe` hieronder en voer het uit. Heb je LexyFolio al? Dan meldt de app de update zelf."
           releaseDraft: true
           prerelease: false
       - name: Upload installer

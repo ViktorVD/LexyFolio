@@ -16,4 +16,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Crypto prices via CoinGecko; manual prices for stocks and collectables
 - Daily encrypted backups (30 days), manual backup export, PIN change
 - Auto-lock after 10 minutes of inactivity
+- Signed automatic updates via GitHub Releases, with an in-app banner, a check in Settings and an off switch
 - CI: core tests, clippy, frontend tests, secret scanning, Windows installer build

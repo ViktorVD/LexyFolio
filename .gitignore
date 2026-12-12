@@ -77,3 +77,6 @@ pnpm-debug.log*
 Thumbs.db
 desktop.ini
 *.bundle
+
+# Public key handed over by scripts/sleutel-maken.bat (copied into tauri.conf.json)
+updater-pubkey.txt

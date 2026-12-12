@@ -20,6 +20,10 @@ Daarbij wordt **alleen de naam van de munt** verstuurd (bijvoorbeeld `bitcoin`),
 nooit je bedragen, aantallen of andere gegevens. CoinGecko ziet daarbij, zoals elke
 website, je IP-adres. Zie hun eigen privacybeleid.
 
+Om te kijken of er een **nieuwe versie** is, vraagt LexyFolio na het openen aan GitHub
+welke versie de nieuwste is. Daarbij gaan geen gegevens van jou mee; GitHub ziet alleen je
+IP-adres. Je kunt dit uitzetten in *Instellingen → Updates*.
+
 Verder:
 
 * geen analytics, tracking of advertenties;
@@ -52,6 +56,7 @@ Vragen? Open een issue op [GitHub](https://github.com/ViktorVD/LexyFolio/issues)
   computer**, encrypted. There is no account, server or cloud.
 * When you refresh crypto prices, only the **coin identifier** (e.g. `bitcoin`) is sent to
   CoinGecko. Never amounts or holdings. CoinGecko sees your IP address like any website.
+* To check for a new version, LexyFolio asks GitHub for the latest release. No personal data is sent; it can be turned off in *Settings*.
 * No analytics, tracking, advertising, automatic crash reports or cookies.
 * The authors of LexyFolio have **no** access to your data and cannot recover it if you lose
   both your PIN and your recovery code.

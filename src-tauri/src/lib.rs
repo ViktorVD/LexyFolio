@@ -8,6 +8,9 @@ use tauri::Manager;
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        // Signed automatic updates from GitHub Releases (see docs/UPDATES.md).
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
         .setup(|app| {
             // %APPDATA%\com.lexyfolio.app on Windows: private to the Windows user.
             let dir = app.path().app_data_dir()?;
@@ -43,6 +46,8 @@ pub fn run() {
             commands::set_price,
             commands::refresh_prices,
             commands::search_coins,
+            commands::get_auto_update,
+            commands::set_auto_update,
         ])
         .run(tauri::generate_context!())
         .expect("error while running LexyFolio");

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { save } from "@tauri-apps/plugin-dialog";
 import { api } from "../lib/api";
+import { findUpdate, installUpdate } from "../lib/updates";
 import { today } from "../lib/format";
 import { Button, Card, ErrorText, Field, Input } from "../components/ui";
 
@@ -12,10 +13,25 @@ export function Settings({ name, version, onNameChanged }: { name: string; versi
   const [folder, setFolder] = useState("");
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [autoUpdate, setAutoUpdate] = useState(true);
+  const [updateMsg, setUpdateMsg] = useState<string | null>(null);
 
   useEffect(() => {
     api.dataFolder().then(setFolder).catch(() => {});
+    api.getAutoUpdate().then(setAutoUpdate).catch(() => {});
   }, []);
+
+  async function checkNow() {
+    setUpdateMsg("Even kijken…");
+    try {
+      const u = await findUpdate();
+      if (!u) return setUpdateMsg(`Je hebt de nieuwste versie (${version}).`);
+      setUpdateMsg(`Versie ${u.version} wordt gedownload…`);
+      await installUpdate(u, (p) => setUpdateMsg(`Versie ${u.version} wordt bijgewerkt… ${p}%`));
+    } catch {
+      setUpdateMsg("Kon niet controleren op updates. Ben je verbonden met het internet?");
+    }
+  }
 
   async function run(f: () => Promise<string | void>) {
     setBusy(true);
@@ -112,10 +128,38 @@ export function Settings({ name, version, onNameChanged }: { name: string; versi
         </form>
       </Card>
 
+      <Card className="space-y-4">
+        <h2 className="text-lg font-semibold">Updates</h2>
+        <p className="text-muted">
+          Nieuwe versies worden digitaal ondertekend. LexyFolio installeert alleen updates met die handtekening. Je gegevens blijven altijd
+          bewaard.
+        </p>
+        <label className="flex cursor-pointer items-center gap-3 rounded-xl bg-surface-2 px-4 py-3">
+          <input
+            type="checkbox"
+            checked={autoUpdate}
+            onChange={(e) => {
+              const v = e.target.checked;
+              setAutoUpdate(v);
+              api.setAutoUpdate(v).catch(() => setAutoUpdate(!v));
+            }}
+            className="h-5 w-5 accent-primary"
+          />
+          <span>Automatisch melden als er een nieuwe versie is</span>
+        </label>
+        <div className="flex flex-wrap items-center gap-4">
+          <Button variant="ghost" onClick={checkNow}>
+            Nu controleren
+          </Button>
+          {updateMsg && <span className="text-muted">{updateMsg}</span>}
+        </div>
+      </Card>
+
       <Card className="space-y-2 text-[15px] text-muted">
         <h2 className="text-lg font-semibold text-white">Privacy & veiligheid</h2>
         <p>Je gegevens zijn versleuteld (XChaCha20-Poly1305) en blijven op deze computer. LexyFolio heeft geen account, geen server en geen tracking.</p>
         <p>Alleen voor crypto-koersen wordt de naam van de munt (bv. "bitcoin") opgezocht bij CoinGecko, nooit je bedragen.</p>
+        <p>Bij het zoeken naar updates vraagt LexyFolio aan GitHub wat de nieuwste versie is. Daarbij worden geen gegevens van jou verstuurd.</p>
         <p>De app vergrendelt zichzelf na 10 minuten zonder activiteit.</p>
         <p className="pt-2">LexyFolio versie {version}. Geen financieel advies.</p>
       </Card>

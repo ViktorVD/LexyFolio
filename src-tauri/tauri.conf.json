@@ -39,7 +39,9 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
     "publisher": "LexyFolio",
     "copyright": "MIT License",
     "category": "Finance",
@@ -55,8 +57,24 @@
     "windows": {
       "nsis": {
         "installMode": "currentUser",
-        "languages": ["Dutch", "English"],
+        "languages": [
+          "Dutch",
+          "English"
+        ],
         "displayLanguageSelector": false
+      }
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU2ODA5OTcwRUU5QzBBQ0MKUldUTUNwenVjSm1BNXN0UE5RVzFKdFh6dTd5bll0bHpNRlcxczJDNDlJaGNJMTBBcUNvY2xHdkwK",
+      "endpoints": [
+        "https://github.com/ViktorVD/LexyFolio/releases/latest/download/latest.json"
+      ],
+      "requireSignedVersion": true,
+      "windows": {
+        "installMode": "passive"
       }
     }
   }

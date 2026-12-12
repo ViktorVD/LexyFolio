@@ -83,4 +83,6 @@ export const api = {
   setPrice: (assetId: number, price: number) => call<void>("set_price", { assetId, price }),
   refreshPrices: () => call<{ updated: number; total: number }>("refresh_prices"),
   searchCoins: (query: string) => call<CoinHit[]>("search_coins", { query }),
+  getAutoUpdate: () => call<boolean>("get_auto_update"),
+  setAutoUpdate: (enabled: boolean) => call<void>("set_auto_update", { enabled }),
 };

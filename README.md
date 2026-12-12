@@ -11,6 +11,8 @@ Encrypted on your own computer. No account, no cloud, no tracking.
 ![Platform](https://img.shields.io/badge/platform-Windows-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+**[⬇ Download for Windows](https://github.com/ViktorVD/LexyFolio/releases/latest)**
+
 <img src="docs/images/overview.png" width="820" alt="LexyFolio overview screen" />
 
 </div>
@@ -32,6 +34,7 @@ in a single encrypted file on your own PC.
 - **Crypto prices** from CoinGecko (only the coin name is sent, never amounts), manual prices for everything else
 - **Collectables** (watches, art, LEGO, wine…) valued manually
 - **Security**: encrypted vault, PIN plus device key, recovery code, auto-lock, daily encrypted backups
+- **Signed automatic updates** via GitHub Releases
 - Large text and simple Dutch wording, designed for non-technical users
 
 ## Security at a glance
@@ -42,6 +45,7 @@ in a single encrypted file on your own PC.
 | Device binding | Random device key protected by Windows DPAPI: a copied vault file cannot be brute-forced |
 | Recovery | 160-bit recovery code, shown once |
 | App sandbox | No file system, shell or network access from the web view; strict CSP; no remote assets |
+| Updates | Signed (minisign/Ed25519); downgrade attacks rejected |
 
 Full details and the threat model: **[SECURITY.md](SECURITY.md)**.
 
@@ -59,11 +63,15 @@ See **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** for how the pieces fit toge
 
 ## Install
 
-Download the latest `LexyFolio_x.y.z_x64-setup.exe` from
-[Releases](https://github.com/ViktorVD/LexyFolio/releases) and run it. No administrator rights needed.
+1. Download `LexyFolio_x.y.z_x64-setup.exe` from the [latest release](https://github.com/ViktorVD/LexyFolio/releases/latest) and run it. No administrator rights needed.
+2. Windows may show *"Windows protected your PC"* because the installer is not code-signed with a paid certificate. Click **More info → Run anyway**.
+3. Choose a PIN and **write down your recovery code**.
 
-> Windows may show *"Windows protected your PC"* because the installer is not code-signed yet.
-> Click **More info → Run anyway**.
+**Updates are automatic and signed.** When a new version is released, LexyFolio offers to update
+itself. It only installs updates carrying a valid signature from the project's private key, so a
+compromised download location cannot push malicious code. Your data is kept across updates.
+
+Full guide (Dutch): **[docs/UPDATES.md](docs/UPDATES.md)**.
 
 ## Development
 

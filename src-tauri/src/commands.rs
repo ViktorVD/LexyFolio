@@ -285,3 +285,18 @@ pub async fn search_coins(state: State<'_, AppState>, query: String) -> Cmd<Vec<
     let body = get_text(&prices::search_url(&query)?).await?;
     prices::parse_search(&body)
 }
+
+// ---------------------------------------------------------------------------
+// Preferences
+// ---------------------------------------------------------------------------
+
+/// Whether the app may check GitHub for a newer version after unlocking (default: yes).
+#[tauri::command]
+pub fn get_auto_update(state: State<'_, AppState>) -> Cmd<bool> {
+    state.read(|s| pf::get_flag(&s.db, "auto_update_check", true))
+}
+
+#[tauri::command]
+pub fn set_auto_update(state: State<'_, AppState>, enabled: bool) -> Cmd<()> {
+    state.write(|s| pf::set_flag(&s.db, "auto_update_check", enabled))
+}

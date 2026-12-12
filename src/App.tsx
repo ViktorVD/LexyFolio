@@ -6,6 +6,7 @@ import { Overview } from "./screens/Overview";
 import { AccountDetail, AccountsList, TransactionTable } from "./screens/Accounts";
 import { Settings } from "./screens/Settings";
 import { AccountForm, TransactionForm } from "./components/forms";
+import { UpdateBanner } from "./components/UpdateBanner";
 import { Button, Logo, cx } from "./components/ui";
 
 const IDLE_LOCK_MS = 10 * 60 * 1000;
@@ -110,6 +111,7 @@ function Shell({ status, onLock, onStatusChanged }: { status: AppStatus; onLock:
       </aside>
 
       <main className="min-w-0 flex-1 overflow-y-auto px-10 py-8">
+        <UpdateBanner />
         {!overview ? null : page === "overview" ? (
           <Overview
             data={overview}
