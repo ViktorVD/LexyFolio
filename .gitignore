@@ -1,0 +1,79 @@
+# ============================================================
+# LexyFolio .gitignore
+# Rule of thumb: source code goes in git, personal data NEVER.
+# ============================================================
+
+# ---- Personal / financial data (never commit) ----
+*.lxf
+*.lxf.*
+vault.*
+backups/
+attempts.json
+device-*.key
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+# Exports, statements and spreadsheets from banks/brokers
+*.pdf
+*.csv
+*.xls
+*.xlsx
+*.xlsm
+*.ods
+*.ofx
+*.qif
+# Folders for your own private files and screenshots
+private/
+personal/
+screenshots-private/
+# ...except anonymised test fixtures
+!**/tests/fixtures/**
+
+# ---- Secrets & keys ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.crt
+*.jks
+*.keystore
+*.mobileprovision
+secrets.json
+credentials.json
+# Tauri updater signing keys
+*.key.pub.private
+tauri-signing*
+.tauri/
+
+# ---- Build output ----
+node_modules/
+dist/
+dist-ssr/
+src-tauri/target/
+target/
+src-tauri/gen/
+*.tsbuildinfo
+coverage/
+
+# ---- Logs ----
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ---- Editors & OS ----
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
