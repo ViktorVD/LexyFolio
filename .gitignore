@@ -6,7 +6,6 @@
 # ---- Personal / financial data (never commit) ----
 *.lxf
 *.lxf.*
-vault.*
 backups/
 attempts.json
 device-*.key
