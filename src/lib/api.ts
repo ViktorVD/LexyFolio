@@ -37,6 +37,7 @@ export type TransactionInput = {
 export type Transaction = TransactionInput & {
   id: number; accountName: string; assetSymbol: string | null; assetName: string | null; cashEffect: number;
 };
+export type Snapshot = { date: string; totalValue: number; invested: number; cash: number };
 export type CoinHit = { id: string; symbol: string; name: string };
 
 export const LOCKED_EVENT = "lexyfolio:locked";
@@ -66,6 +67,7 @@ export const api = {
   getProfile: () => call<Profile>("get_profile"),
   setProfileName: (name: string) => call<void>("set_profile_name", { name }),
   overview: () => call<Overview>("get_overview"),
+  history: () => call<Snapshot[]>("get_history"),
   categories: () => call<Category[]>("list_categories"),
   addCategory: (name: string) => call<Category>("add_category", { name }),
   createAccount: (input: AccountInput) => call<number>("create_account", { input }),

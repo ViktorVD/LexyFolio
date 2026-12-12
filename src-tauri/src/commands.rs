@@ -17,7 +17,7 @@ use crate::state::{AppState, Session};
 
 type Cmd<T> = std::result::Result<T, Error>;
 
-fn today() -> String {
+pub(crate) fn today() -> String {
     let now = time::OffsetDateTime::now_local().unwrap_or_else(|_| time::OffsetDateTime::now_utc());
     now.format(time::macros::format_description!("[year]-[month]-[day]")).unwrap_or_default()
 }
@@ -29,7 +29,10 @@ fn kdf() -> KdfParams {
 fn open_session(state: &AppState, vault: Vault, db_bytes: &[u8]) -> Result<()> {
     let db = Database::from_bytes(db_bytes)?;
     let _ = vault.daily_backup(&today());
-    state.set_session(Session::new(vault, db));
+    let mut session = Session::new(vault, db);
+    // Record today's value so the history chart gets a point even on days without changes.
+    session.persist()?;
+    state.set_session(session);
     Ok(())
 }
 
@@ -149,6 +152,11 @@ pub fn set_profile_name(state: State<'_, AppState>, name: String) -> Cmd<()> {
 #[tauri::command]
 pub fn get_overview(state: State<'_, AppState>) -> Cmd<pf::Overview> {
     state.read(|s| pf::overview(&s.db))
+}
+
+#[tauri::command]
+pub fn get_history(state: State<'_, AppState>) -> Cmd<Vec<pf::Snapshot>> {
+    state.read(|s| pf::snapshots(&s.db))
 }
 
 #[tauri::command]

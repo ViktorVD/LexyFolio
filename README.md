@@ -28,7 +28,7 @@ in a single encrypted file on your own PC.
 - **Accounts** for brokers, crypto exchanges, savings accounts and collections, with colours and categories
 - **Transactions**: buy, sell, dividend, deposit, withdrawal, interest and fees
 - **Automatic calculations**: average cost, invested amount, unrealised and realised profit/loss, cash balance
-- **Overview**: total net worth, allocation donut and per-account performance
+- **Overview**: total net worth, history chart, allocation donut and per-account performance
 - **Crypto prices** from CoinGecko (only the coin name is sent, never amounts), manual prices for everything else
 - **Collectables** (watches, art, LEGO, wine…) valued manually
 - **Security**: encrypted vault, PIN plus device key, recovery code, auto-lock, daily encrypted backups
@@ -80,7 +80,7 @@ npm run tauri build      # build the installer
 
 ## Roadmap
 
-- [ ] v0.2: multi-currency, price history chart, CSV import from brokers
+- [ ] v0.2: multi-currency, stock/ETF prices, CSV import from brokers
 - [ ] v0.3: trading journal (trades, win rate, profit calendar)
 - [ ] v0.4: read-only exchange sync (OKX, Bitvavo)
 - [ ] v0.5: end-to-end encrypted sync with an iPhone web app

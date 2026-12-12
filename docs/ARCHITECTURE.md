@@ -49,7 +49,7 @@
 | Average-cost method | Matches how most European brokers report the cost basis |
 | Plain SVG donut | No chart library, nothing loaded from the internet, tiny bundle |
 
-## Data model (schema v1)
+## Data model (schema v2)
 
 ```
 categories (id, name)
@@ -58,6 +58,7 @@ assets     (id, symbol, name, asset_class, currency, coingecko_id)
 transactions (id, account_id → accounts, asset_id → assets, kind, quantity, price, fee, amount, executed_at, note)
 prices     (asset_id → assets, date, price, source)
 meta       (key, value)  -- profile name, base currency
+snapshots  (date, total_value, invested, cash)  -- v2: one row per day for the history chart
 ```
 
 Positions are never stored. They are recomputed from the transactions, so the numbers can never drift.

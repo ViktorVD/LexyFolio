@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { api, LOCKED_EVENT, type AppStatus, type Overview as OverviewData, type Transaction } from "./lib/api";
+import { api, LOCKED_EVENT, type AppStatus, type Overview as OverviewData, type Snapshot, type Transaction } from "./lib/api";
 import { Onboarding } from "./screens/Onboarding";
 import { Unlock } from "./screens/Unlock";
 import { Overview } from "./screens/Overview";
@@ -35,6 +35,7 @@ function Shell({ status, onLock, onStatusChanged }: { status: AppStatus; onLock:
   const [page, setPage] = useState<Page>("overview");
   const [overview, setOverview] = useState<OverviewData | null>(null);
   const [allTxs, setAllTxs] = useState<Transaction[]>([]);
+  const [history, setHistory] = useState<Snapshot[]>([]);
   const [openAccount, setOpenAccount] = useState<number | null>(null);
   const [addingAccount, setAddingAccount] = useState(false);
   const [addingTx, setAddingTx] = useState<{ accountId?: number } | null>(null);
@@ -43,6 +44,7 @@ function Shell({ status, onLock, onStatusChanged }: { status: AppStatus; onLock:
   const reload = useCallback(() => {
     api.overview().then(setOverview).catch(() => {});
     api.transactions().then(setAllTxs).catch(() => {});
+    api.history().then(setHistory).catch(() => {});
     api.getProfile().then((p) => setName(p.name)).catch(() => {});
   }, []);
   useEffect(reload, [reload]);
@@ -111,6 +113,7 @@ function Shell({ status, onLock, onStatusChanged }: { status: AppStatus; onLock:
         {!overview ? null : page === "overview" ? (
           <Overview
             data={overview}
+            history={history}
             name={name}
             onReload={reload}
             onAddAccount={() => setAddingAccount(true)}

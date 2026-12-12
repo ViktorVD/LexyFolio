@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { api, type Overview as OverviewData } from "../lib/api";
+import { api, type Overview as OverviewData, type Snapshot } from "../lib/api";
 import { accountKindLabel, money, percent, signedMoney } from "../lib/format";
 import { Button, Card, Empty, Stat, tone } from "../components/ui";
 import { Donut } from "../components/Donut";
+import { HistoryChart } from "../components/HistoryChart";
 
-export function Overview({ data, name, onOpenAccount, onAddAccount, onReload }: {
+export function Overview({ data, history, name, onOpenAccount, onAddAccount, onReload }: {
   data: OverviewData;
+  history: Snapshot[];
   name: string;
   onOpenAccount: (id: number) => void;
   onAddAccount: () => void;
@@ -69,6 +71,11 @@ export function Overview({ data, name, onOpenAccount, onAddAccount, onReload }: 
         <Stat label="Cash" value={money(data.cash)} />
         <Stat label="Al gerealiseerd + dividend" value={signedMoney(data.realized + data.dividends)} tone={tone(data.realized + data.dividends)} />
       </div>
+
+      <Card>
+        <h2 className="mb-4 text-lg font-semibold">Verloop</h2>
+        <HistoryChart data={history} />
+      </Card>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <Card>
